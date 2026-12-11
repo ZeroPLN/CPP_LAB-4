@@ -15,87 +15,66 @@
 задач + 2 балла за оформление отчета).
 
 ## Задание 1
-Класс Money:
-- поля: unsigned int rubles, short int kopeks;
-- метод: сравнение двух объектов типа Money, результат — bool.
+Реализовать класс Money с полями:
+- unsigned int rubles — количество рублей;
+- short int kopeks — количество копеек.
+
+Реализовать конструкторы, геттеры, сеттеры, перегрузку оператора
+вывода << и метод сравнения двух объектов типа Money.
+Результат сравнения должен быть типа bool.
 
 ### Алгоритм решения
 
-1. **Поля класса:** unsigned int rubles (рубли), short int kopeks (копейки, 0..99).
-2. **Свойства:** геттеры get_rubles(), get_kopeks(); сеттеры set_rubles(), set_kopeks() с проверкой диапазона копеек.
-3. **Конструкторы (4 шт.):**
-   - по умолчанию — 0 руб. 0 коп.;
-   - с параметрами — Money(unsigned, short) с валидацией копеек;
-   - копирования — Money(const Money&);
-   - из double — через llround(amount * 100) для корректного округления.
-4. **Перегрузка operator<<** — вывод в формате "X руб. Y коп.".
-5. **Метод equals(const Money&)** — сравнение двух объектов, возвращает bool.
-6. **Вспомогательный метод normalize()** — перенос 100 копеек в рубль.
-7. **Метод is_valid()** — проверка корректности (0 <= kopeks <= 99).
-8. **Метод subtract()** — вычитание сумм, бросает runtime_error при отрицательном результате.
-9. **Ввод с клавиатуры** — функция InputVal(int&), которая при ошибке очищает поток и просит повторить. Валидация диапазона — через while + continue.
+1. Создать класс Money с закрытыми полями rubles и kopeks.
+2. Реализовать конструкторы: по умолчанию, с параметрами
+   и копирования.
+3. Реализовать геттеры и сеттеры для получения и изменения
+   значений полей.
+4. Реализовать метод equals() для сравнения денежных сумм.
+   Если рубли и копейки совпадают, вернуть true, иначе — false.
+5. Перегрузить оператор << для вывода денежной суммы.
+6. Реализовать функцию InputVal() для проверки корректности ввода.
+7. Реализовать функцию InputMoney() для ввода денежной суммы
+   и создания объекта класса Money.
+8. Реализовать меню в функции main() с использованием оператора
+   switch для тестирования всех конструкторов и методов класса.
 
 ### Тестирование
 Интерфейс меню
-<img width="702" height="337" alt="image" src="https://github.com/user-attachments/assets/b762992b-d128-4072-9ad5-263cbc7aa67c" />
-
-#### 1. Конструктор по умолчанию
-Проверяет создание объекта без параметров (инициализация нулями).
-<img width="519" height="79" alt="image" src="https://github.com/user-attachments/assets/2f8d326c-a767-4506-95b3-8f135af8ea40" />
+<img width="408" height="269" alt="image" src="https://github.com/user-attachments/assets/7a24b189-777d-4844-bc3d-640a974e8992" />
 
 
-#### 2. Конструктор с параметрами
-Проверено: обработка отрицательных рублей (-43), обработка копеек вне диапазона (-65), успешное создание при корректном вводе (213 руб. 32 коп.).
-<img width="750" height="275" alt="image" src="https://github.com/user-attachments/assets/a020e222-6dcc-4e39-8fab-2e949d47f149" />
+1. Конструктор по умолчанию.
+   Создан объект со значениями 0 руб. 0 коп.
+<img width="469" height="66" alt="image" src="https://github.com/user-attachments/assets/9398ca4d-89a2-4316-8bb3-a59ea4523a1d" />
 
+2. Конструктор с параметрами.
+   Введены значения: 3 руб. 4 коп.
+   Создан объект: 3 руб. 4 коп.
+<img width="401" height="134" alt="image" src="https://github.com/user-attachments/assets/bb18c63d-929a-454a-81f0-e94fc8eba32f" />
 
-#### 3. Конструктор копирования
-Создается объект 100 руб. 50 коп., затем его копия. Значения совпадают.
+3. Конструктор копирования.
+   Исходный объект: 5 руб. 6 коп.
+   Копия объекта: 5 руб. 6 коп.
+<img width="428" height="175" alt="image" src="https://github.com/user-attachments/assets/24e8b032-72df-4301-a5e8-0fd323cd3db6" />
 
-<img width="469" height="93" alt="image" src="https://github.com/user-attachments/assets/82ea326c-75e2-4216-8852-f2eabf7ae9f2" />
+4. Метод сравнения equals().
+   Первая сумма: 2 руб. 3 коп.
+   Вторая сумма: 2 руб. 3 коп.
+   Результат: суммы равны (true).
+<img width="373" height="250" alt="image" src="https://github.com/user-attachments/assets/ac20824d-c76c-4342-b891-bd898e099c9c" />
+<img width="370" height="263" alt="image" src="https://github.com/user-attachments/assets/2c16cf29-96ed-4294-b38a-e65137f2a5a8" />
 
+5. Проверка геттеров.
+   Исходный объект: 2 руб. 3 коп.
+   Метод get_rubles() вернул 2.
+   Метод get_kopeks() вернул 3.
+<img width="399" height="150" alt="image" src="https://github.com/user-attachments/assets/62c79dbc-63fd-4309-8af5-0d2dd4ecdda4" />
 
-#### 4. Конструктор из double
-Проверено: 
-- 5.43 → 5 руб. 43 коп. (корректный перевод);
-- 14.5555 → 14 руб. 56 коп. (корректное математическое округление);
-- обработка отрицательных чисел (-53) и ошибок ввода (авыв) с повторным запросом.
+6. Проверка сеттеров.
+   Исходный объект: 6 руб. 4 коп.
+   Новые значения: 2 руб. 3 коп.
+   Изменённый объект: 2 руб. 3 коп.
+<img width="491" height="244" alt="image" src="https://github.com/user-attachments/assets/8ed17073-a49e-4885-a332-34beedc1820c" />
 
-<img width="551" height="97" alt="image" src="https://github.com/user-attachments/assets/55866050-b801-4053-b500-f61dfa90e57c" />
-<img width="556" height="93" alt="image" src="https://github.com/user-attachments/assets/d1cdd5e4-a357-49a5-9d9a-6f7897174909" />
-<img width="693" height="224" alt="image" src="https://github.com/user-attachments/assets/00c0a72f-e02a-4560-8e58-6dc3c08ae5b9" />
-
-
-#### 5. Метод subtract
-Проверено: 
-- перехват ошибки при отрицательных копейках (-65);
-- перехват ошибки при отрицательных рублях (-51);
-- успешное вычитание (15:45 - 5:15 = 10:30).
-
-<img width="775" height="712" alt="image" src="https://github.com/user-attachments/assets/a43c3b7f-64f1-4203-a93e-8757cf8704dd" />
-
-
-#### 6. Метод equals
-Проверено: обработка отрицательных рублей (-4) и копеек (-6), а также успешное сравнение двух сумм (2:56 и 8:24 — не равны).
-
-<img width="765" height="705" alt="image" src="https://github.com/user-attachments/assets/b6da4c3d-154f-413b-825d-24cb1d8d8fc7" />
-
-
-#### 7. Сеттеры
-Проверено: повторный запрос при вводе отрицательных рублей (-95) и копеек (-8), успешное изменение с 100:50 на 5:65.
-
-<img width="830" height="331" alt="image" src="https://github.com/user-attachments/assets/19a9002a-4fa5-49e8-a548-e22ecd8fc8cb" />
-
-
-
-#### 8. Валидация и is_valid()
-Проверено 5 сценариев с использованием try/catch:
-1. Конструктор с копейками > 99 (1:123) — выброшено invalid_argument.
-2. Конструктор из отрицательного double (-95) — выброшено invalid_argument.
-3. Вычитание большего из меньшего (5:5 - 10:10) — выброшено runtime_error.
-4. Сеттер set_kopeks(123) — выброшено invalid_argument.
-5. Вызов is_valid() для корректного объекта (5:6) — вернул true.
-
-<img width="933" height="702" alt="image" src="https://github.com/user-attachments/assets/63438026-e0fe-4271-b096-7263a6e51093" />
-<img width="819" height="318" alt="image" src="https://github.com/user-attachments/assets/27b3642d-34da-445e-949b-a60bde5312b8" />
 
