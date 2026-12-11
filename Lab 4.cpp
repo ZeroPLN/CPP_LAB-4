@@ -1,10 +1,10 @@
-#include "Money.h"
-
 #include <cstdlib>
 #include <iostream>
 #include <climits>
 
-// Ввод числа с проверкой диапазона
+#include "Money.h"
+
+
 int InputVal(int min, int max) {
   int value;
 
@@ -17,7 +17,6 @@ int InputVal(int min, int max) {
   return value;
 }
 
-// Ввод денежной суммы
 Money InputMoney() {
   std::cout << "Введите рубли: ";
   unsigned int rubles = InputVal(0, INT_MAX);
